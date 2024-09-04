@@ -6,6 +6,7 @@ import (
 )
 
 func Load(filePath string) (map[rune][]string, error) {
+	filePath = "Fonts/" + filePath
 	file, err := os.Open(filePath)
 	if err != nil {
 		return nil, err
@@ -24,12 +25,12 @@ func Load(filePath string) (map[rune][]string, error) {
 	var lines []string
 	char := rune(32)
 	for i, line := range fileLines {
-		if i % 9 == 0 {
+		if i%9 == 0 {
 			continue
 		}
 		if len(lines) < 9 {
 			lines = append(lines, line)
-		} 
+		}
 		if len(lines) == 8 {
 			asciiArt[char] = lines
 			lines = nil
@@ -38,4 +39,3 @@ func Load(filePath string) (map[rune][]string, error) {
 	}
 	return asciiArt, nil
 }
-
